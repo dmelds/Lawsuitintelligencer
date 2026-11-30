@@ -1,0 +1,82 @@
+name: Share Links
+
+# Puts "Share on LinkedIn" and "Copy link" at the foot of every interview.
+#
+# scripts/add_share_links.py finds the interviews itself: every page interviews.html links to
+# that is an Article with an article-byline-end line. So a new interview gets the links on the
+# push that adds its row to interviews.html, with no list to edit. The block sits in the
+# article's own <footer>, under the editor's line, between <!-- LI-SHARE:BEGIN --> and
+# <!-- LI-SHARE:END -->. What the two controls do and how they are tagged is in the script's
+# header.
+#
+# On a push to main that changes the script, interviews.html or this workflow, and on demand,
+# it writes the block on any interview that lacks the current one and commits. The links are
+# page furniture, so the commit carries [skip lastmod] (no sitemap lastmod, dateModified or
+# Updated note moves) and [skip actions] (the push does not fan out to the other workflows).
+# A page that already carries the current block is never written, so a run with nothing to add
+# commits nothing. The merge that brings this file to main must NOT carry [skip actions] in
+# its title, or this run never starts.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/add_share_links.py'
+      - 'interviews.html'
+      - '.github/workflows/share-links.yml'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (list the pages that would change, write nothing)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: share-links
+  cancel-in-progress: false
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Add the links
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python3 scripts/add_share_links.py --dry-run
+          else
+            python3 scripts/add_share_links.py
+          fi
+
+      - name: Check dates
+        if: ${{ inputs.dry_run != true }}
+        run: python3 scripts/check_date_consistency.py --strict
+
+      - name: Commit if changed
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html'
+          if git diff --cached --quiet; then
+            echo "Every interview already carries the share links."
+            exit 0
+          fi
+          git commit -m "Share links at the foot of the interviews [skip lastmod] [skip actions]"
+          BRANCH="$(git branch --show-current)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push; then
+              echo "Pushed on attempt $attempt"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying"
+            sleep $(( attempt * 3 + RANDOM % 4 ))
+          done
+          echo "::error::Could not push after 5 attempts"
+          exit 1
