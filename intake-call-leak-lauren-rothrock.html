@@ -191,6 +191,62 @@
 
         <footer>
           <p class="article-byline-end"><a href="david-meldofsky">David Meldofsky</a> is a California-licensed attorney and the editor of Lawsuit Intelligencer. He is also the founder of <a href="https://lawsuitinformer.com">Lawsuit Informer</a> and <a href="https://lawsuit.center">Lawsuit Center</a>.</p>
+          <!-- LI-SHARE:BEGIN -->
+          <style id="li-share-css">
+          .article-share{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-top:20px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+          .article-share a,.article-share button{display:inline-block;padding:10px 0 3px;border:0;border-bottom:1px solid var(--accent);background:none;color:var(--accent);font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:none;cursor:pointer}
+          .article-share button[hidden]{display:none}
+          .article-share a:hover,.article-share button:hover{color:var(--ink);border-bottom-color:var(--ink)}
+          .article-share a:focus-visible,.article-share button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+          .article-share .article-share-status{color:var(--ink-soft)}
+          .article-share .article-share-status:empty{display:none}
+          </style>
+          <p class="article-share" data-page="intake-call-leak-lauren-rothrock" data-copy="https://lawsuitintelligencer.com/intake-call-leak-lauren-rothrock?utm_source=share&amp;utm_medium=referral&amp;utm_campaign=reader_share&amp;utm_content=interview_foot">
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flawsuitintelligencer.com%2Fintake-call-leak-lauren-rothrock%3Futm_source%3Dlinkedin%26utm_medium%3Dsocial%26utm_campaign%3Dreader_share%26utm_content%3Dinterview_foot" target="_blank" rel="noopener">Share on LinkedIn</a>
+            <button type="button" hidden>Copy link</button>
+            <span class="article-share-status" role="status" aria-live="polite"></span>
+          </p>
+          <script>
+          (function(){
+            if (window.__liShare) return; window.__liShare = true;
+            function boot(){
+              var box = document.querySelector('.article-share');
+              if (!box) return;
+              var page = box.getAttribute('data-page') || '';
+              var url = box.getAttribute('data-copy') || location.href;
+              var link = box.querySelector('a');
+              var btn = box.querySelector('button');
+              var st = box.querySelector('.article-share-status');
+              function ga(method){
+                if (typeof window.gtag === 'function') window.gtag('event', 'share', {method: method, content_type: 'interview', item_id: page});
+              }
+              if (link) link.addEventListener('click', function(){ ga('linkedin'); });
+              if (!btn || !st) return;
+              function say(t){ st.textContent = t; }
+              function byHand(){ say('Copy this link: ' + url); }
+              function oldCopy(){
+                var ok = false, ta = document.createElement('textarea');
+                ta.value = url; ta.setAttribute('readonly', ''); ta.setAttribute('aria-hidden', 'true');
+                ta.style.position = 'fixed'; ta.style.top = '-1000px';
+                document.body.appendChild(ta); ta.select();
+                try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+                document.body.removeChild(ta); btn.focus();
+                return ok;
+              }
+              btn.addEventListener('click', function(){
+                ga('copy');
+                function done(){ say('Link copied.'); }
+                function fallback(){ if (oldCopy()) done(); else byHand(); }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                  try { navigator.clipboard.writeText(url).then(done, fallback); } catch (e) { fallback(); }
+                } else { fallback(); }
+              });
+              btn.hidden = false;
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+          })();
+          </script>
+          <!-- LI-SHARE:END -->
         </footer>
       </article>
     </div>
