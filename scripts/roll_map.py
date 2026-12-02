@@ -20,6 +20,11 @@ lists any it cannot place and stops; add the docket to the block by hand (n,
 t, ty, d, j, c, mt) and run again. An MDL that left the report is dropped from
 the block.
 
+A docket with no count on the prior report is described as created. An older
+docket that was off the prior report and is back on this one is not new: give
+it "back": 1 in the block in place of a centralization date (c), and the page
+says it returned. The flag comes off at the next roll.
+
     python3 scripts/roll_map.py --bq PROJECT           # read BigQuery (ADC)
     python3 scripts/roll_map.py --rows rows.json       # read an exported row file
     python3 scripts/roll_map.py ... --report 2026-11-02   # pin the report (default: newest)
@@ -140,6 +145,8 @@ def roll_block(d, rows, report):
             continue
         x["p"] = cur[n]["p"]
         x["q"] = old[n]["p"] if n in old else None
+        if x["q"] is not None:
+            x.pop("back", None)
         x.pop("order", None)
         if "s" in x:
             x["s"].append(cur[n]["p"]); x["h"].append(cur[n]["h"])
@@ -494,7 +501,12 @@ def main():
     h = put(h, "board-th", f'<th scope="col" data-k="q" class="li-num">{shortdate(prev)}</th>\n                      <th scope="col" data-k="p" class="li-num" aria-sort="descending">{shortdate(report)}</th>')
     pl = sum(1 for r in mtl if r["ty"] == "PL")
     h = put(h, "board-cap", f"Pending actions from the JPML reports of {longdate(prev)} and {longdate(report)}. Mass torts here means the {pl} products liability dockets plus {cn[len(mtl)-pl]}")
-    created = sorted([r for r in live if r.get("q") is None], key=lambda r: r["n"])
+    fresh = sorted([r for r in live if r.get("q") is None], key=lambda r: r["n"])
+    created = [r for r in fresh if not r.get("back")]
+    returned = [r for r in fresh if r.get("back")]
+    for r in created:
+        if not r.get("c"):
+            print(f'::warning::MDL {r["n"]} ({r["t"]}) has no prior count and no centralization date (c), so the page calls it created; give it "back": 1 if it returned to the report')
     gone = sorted(set(rows[prev]) - set(rows[report]))
     cre = (f"A blank {shortdate(prev)} cell marks a docket created after that report. " + ("That is " if len(created) == 1 else "Those are ") + join_and(f"{html_esc(r['t'])} (MDL{NBSP}{r['n']})" for r in created) + ". ") if created else "No docket was created between the two reports. "
     def short_lit(lit):
@@ -503,7 +515,8 @@ def main():
         t = re.sub(r",?\s*(Inc|LLC|Corp|Co|Ltd|L\.P)\.?,?", "", t)
         return html_esc(re.sub(r"\s+", " ", t).strip(" ,"))
     gon = (f"{cn[len(gone)].capitalize()} docket{'s' if len(gone) != 1 else ''} left the report between the two months: " + join_and(f"{short_lit(rows[prev][n]['lit'])} (MDL{NBSP}{n})" for n in gone) + ".") if gone else "No docket left the report between the two months."
-    h = put(h, "board-cap2", f'<p class="li-fig-cap">{cre}{gon}</p>')
+    ret = (f"A blank {shortdate(prev)} cell {'also ' if created else ''}marks a docket that was off that report and is back on this one. " + ("That is " if len(returned) == 1 else "Those are ") + join_and(f"{html_esc(r['t'])} (MDL{NBSP}{r['n']})" for r in returned) + ". ") if returned else ""
+    h = put(h, "board-cap2", f'<p class="li-fig-cap">{cre}{ret}{gon}</p>')
     fm = d["months"][0]; lm = d["months"][-1]
     h = put(h, "tiles-intro", f"from the {MONTH[int(fm[5:])-1]}{NBSP}{fm[:4]} report to {MONTH[int(lm[5:])-1]}{NBSP}{lm[:4]}. The figure on each tile is the {shortdate(report)} count;")
     h = put(h, "trend-title", f"Trend lines &middot; pending actions by month, {MON[int(fm[5:])-1]}{NBSP}{fm[:4]}&ndash;{MON[int(lm[5:])-1]}{NBSP}{lm[:4]}</span>")
@@ -519,13 +532,16 @@ def main():
     grew = sum(r["p"] - r["q"] for r in both if r["p"] > r["q"])
     shrank = sum(r["q"] - r["p"] for r in both if r["p"] < r["q"])
     born = sum(r["p"] for r in created)
+    back = sum(r["p"] for r in returned)
     left = sum(rows[prev][n]["p"] for n in gone)
-    assert grew - shrank + born - left == da, "moves arithmetic does not close on the change in pending actions"
+    assert grew - shrank + born + back - left == da, "moves arithmetic does not close on the change in pending actions"
     s1 = f"System-wide pending actions {('rose by ' + fmt(da)) if da > 0 else ('fell by ' + fmt(-da)) if da < 0 else 'did not change'} between the two reports."
     s2 = f" The dockets that grew added {fmt(grew)}." if grew else ""
     parts = [f"The dockets that shrank gave up {fmt(shrank)}"] if shrank else []
     if created:
         parts.append(f"the {cn[len(created)] + ' new MDLs' if len(created) != 1 else 'one new MDL'} brought {fmt(born)}")
+    if returned:
+        parts.append(f"the {cn[len(returned)] + ' dockets' if len(returned) != 1 else 'one docket'} back on the report {('brought ' + fmt(back)) if back else 'added none'}")
     if gone:
         parts.append(f"the {cn[len(gone)] if len(gone) != 1 else 'one'} that closed took {fmt(left)} with {'them' if len(gone) != 1 else 'it'}")
     s3 = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + ", and " + parts[-1] if parts else ""
@@ -564,6 +580,7 @@ def main():
                  f'<strong>Moved to the Panel&rsquo;s {longdate(report)} report.</strong> {fmt(tot)} pending actions across {mdls} MDLs, {move} {fmt(abs(da)) + " " if da else ""}from {longdate(prev)}. '
                  + (f'{html_esc(top_gain["t"])} added the most, {fmt(top_gain["_d"])}. ' if top_gain else "")
                  + (f'{cn[len(created)].capitalize()} new docket{"s" if len(created) != 1 else ""} carr{"y" if len(created) != 1 else "ies"} a first count. ' if created else "")
+                 + (f'{cn[len(returned)].capitalize()} docket{"s" if len(returned) != 1 else ""} returned to the report with {"no pending actions" if not back else fmt(back) + " pending actions"}. ' if returned else "")
                  + (f'{cn[len(gone)].capitalize()} left the report.' if gone else "")).rstrip() + "</li>\n"
         anchor = '<ul class="dev-list" data-page="mass-tort-map">\n'
         assert h.count(anchor) == 1
