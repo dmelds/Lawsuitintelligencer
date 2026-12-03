@@ -8,6 +8,14 @@
   <lastBuildDate>Wed, 02 Dec 2026 12:00:00 +0000</lastBuildDate>
   <atom:link href="https://lawsuitintelligencer.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>The 2026 Mass Tort Map</title>
+    <link>https://lawsuitintelligencer.com/mass-tort-map</link>
+    <guid isPermaLink="false">https://lawsuitintelligencer.com/mass-tort-map#2026-12-02</guid>
+    <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+    <atom:published>2026-05-30T12:00:00Z</atom:published>
+    <description>A data-driven map of the 2026 federal mass tort docket: extreme concentration, the bellwether turn, and the erosion of Section 230 and bankruptcy.</description>
+  </item>
+  <item>
     <title>State AI Enforcement Tracker</title>
     <link>https://lawsuitintelligencer.com/state-ai-enforcement-tracker</link>
     <guid isPermaLink="false">https://lawsuitintelligencer.com/state-ai-enforcement-tracker#2026-12-02</guid>
@@ -30,14 +38,6 @@
     <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
     <atom:published>2026-06-12T12:00:00Z</atom:published>
     <description>Firms are signing AI wrongful death cases with no public settlement values, no merits ruling, and no federal consolidation. How the inventory is built.</description>
-  </item>
-  <item>
-    <title>The 2026 Mass Tort Map</title>
-    <link>https://lawsuitintelligencer.com/mass-tort-map</link>
-    <guid isPermaLink="false">https://lawsuitintelligencer.com/mass-tort-map#2026-11-10</guid>
-    <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
-    <atom:published>2026-05-30T12:00:00Z</atom:published>
-    <description>A data-driven map of the 2026 federal mass tort docket: extreme concentration, the bellwether turn, and the erosion of Section 230 and bankruptcy.</description>
   </item>
   <item>
     <title>Contribute</title>
