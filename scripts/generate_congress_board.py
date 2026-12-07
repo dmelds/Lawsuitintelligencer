@@ -198,6 +198,10 @@ def clean(text: str) -> str:
 # ---------------------------------------------------------------- the Update log (Latest moves)
 
 VOTE = re.compile(r"(\d{1,3})\s*-\s*(\d{1,3})")
+# Report, calendar and law numbers look like tallies ("written report No. 119-176",
+# "H. Rept. 119-45", "Public Law 119-12"). Informer's board printed two of them as committee
+# votes on 12/7/26. Strip them before VOTE reads, so this board cannot do the same.
+NOT_A_TALLY = re.compile(r"(?i)\b(?:report|rept\.?|law|calendar|no\.)\s*(?:no\.\s*)?\d{1,3}\s*-\s*\d{1,4}")
 COMMITTEE = re.compile(r"Committee on ((?:the )?[A-Z][A-Za-z,' ]*?[A-Za-z])(?=\.|\s+H\. Rept|$|\s+Original|\s+Reported)")
 
 # The furthest step wins when one bill has several moves on one day.
@@ -233,7 +237,7 @@ def bare_name(name: str) -> str:
 
 def tally(text: str) -> str:
     low = text.lower()
-    v = VOTE.search(text)
+    v = VOTE.search(NOT_A_TALLY.sub("", text))
     if v:
         return f", {v.group(1)} to {v.group(2)}"
     if "unanimous consent" in low:
