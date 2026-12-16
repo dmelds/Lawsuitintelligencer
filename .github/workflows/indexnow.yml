@@ -16,6 +16,8 @@ jobs:
     env:
       HOST: lawsuitintelligencer.com
       KEY: 610ce021e79f78d64423ad4a222c41a5
+      # Submit attempts when IndexNow answers 429, a 5xx, or not at all.
+      SUBMIT_TRIES: 3
     steps:
       - uses: actions/checkout@v7
         with:
@@ -60,7 +62,39 @@ jobs:
             < urls.txt > payload.json
           # Give Netlify a moment to finish deploying main before engines fetch
           sleep 60
-          curl -sS -X POST "https://api.indexnow.org/indexnow" \
-            -H "Content-Type: application/json; charset=utf-8" \
-            --data-binary @payload.json \
-            -w "\nIndexNow HTTP %{http_code}\n"
+
+          # IndexNow answers 200 (accepted) or 202 (accepted, key check pending).
+          # Anything else means the URLs were not taken, so the run must fail
+          # instead of finishing green: 400 bad request, 403 key not valid,
+          # 422 URL not on this host or key mismatch. 429, a 5xx or no answer
+          # at all can pass on a retry, so those get SUBMIT_TRIES attempts.
+
+          try=1
+          while :; do
+            : > response.txt
+            code=$(curl -sS -m 30 -o response.txt -w '%{http_code}' \
+                     -X POST "https://api.indexnow.org/indexnow" \
+                     -H "Content-Type: application/json; charset=utf-8" \
+                     --data-binary @payload.json 2>curl-error.txt) || code="000"
+            if [ -s response.txt ]; then cat response.txt; echo; fi
+            if [ -s curl-error.txt ]; then cat curl-error.txt; fi
+            echo "IndexNow HTTP $code (attempt $try of $SUBMIT_TRIES, $(wc -l < urls.txt) URL(s))"
+
+            case "$code" in
+              200|202)
+                exit 0
+                ;;
+              429|5??|000)
+                if [ "$try" -ge "$SUBMIT_TRIES" ]; then
+                  echo "::error::IndexNow did not take the submission after $SUBMIT_TRIES attempts (last answer: HTTP $code)."
+                  exit 1
+                fi
+                sleep $((try * 15))
+                try=$((try + 1))
+                ;;
+              *)
+                echo "::error::IndexNow rejected the submission with HTTP $code. Nothing was submitted for this push."
+                exit 1
+                ;;
+            esac
+          done
