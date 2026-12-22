@@ -242,9 +242,9 @@ STATE = {"Ala.": "Alabama", "Ariz.": "Arizona", "Ark.": "Arkansas", "Cal.": "Cal
          "Pa.": "Pennsylvania", "R.I.": "Rhode Island", "S.C.": "South Carolina", "Tenn.": "Tennessee", "Tex.": "Texas", "Utah": "Utah",
          "Va.": "Virginia", "W. Va.": "West Virginia", "Wash.": "Washington", "Wis.": "Wisconsin", "D.C.": "the District of Columbia"}
 DIV = {"N": "Northern", "S": "Southern", "E": "Eastern", "W": "Western", "C": "Central", "M": "Middle"}
-# how the running text names the big dockets (the block's labels are chart labels)
 # Case pages the courthouse paragraph links, by MDL number (added 12/22/26).
 CASE_PAGES = {3026: "https://lawsuitinformer.com/nec-baby-formula-lawsuit"}
+# how the running text names the big dockets (the block's labels are chart labels)
 PROSE = {2738: "talc", 2789: "proton-pump inhibitors", 2846: "Bard hernia mesh", 2873: "AFFF", 3060: "hair relaxer", 3026: "NEC infant formula",
          3047: "social media", 3081: "Bard PowerPort", 2974: "Paragard", 3094: "GLP-1", 3163: "GLP-1 NAION", 3084: "Uber passenger assault",
          3140: "Depo-Provera", 2666: "Bair Hugger", 3004: "paraquat", 2570: "Cook IVC filters", 2741: "Roundup", 3092: "Suboxone",
