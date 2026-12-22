@@ -242,6 +242,8 @@ STATE = {"Ala.": "Alabama", "Ariz.": "Arizona", "Ark.": "Arkansas", "Cal.": "Cal
          "Pa.": "Pennsylvania", "R.I.": "Rhode Island", "S.C.": "South Carolina", "Tenn.": "Tennessee", "Tex.": "Texas", "Utah": "Utah",
          "Va.": "Virginia", "W. Va.": "West Virginia", "Wash.": "Washington", "Wis.": "Wisconsin", "D.C.": "the District of Columbia"}
 DIV = {"N": "Northern", "S": "Southern", "E": "Eastern", "W": "Western", "C": "Central", "M": "Middle"}
+# Case pages the courthouse paragraph links, by MDL number (added 12/22/26).
+CASE_PAGES = {3026: "https://lawsuitinformer.com/nec-baby-formula-lawsuit"}
 # how the running text names the big dockets (the block's labels are chart labels)
 PROSE = {2738: "talc", 2789: "proton-pump inhibitors", 2846: "Bard hernia mesh", 2873: "AFFF", 3060: "hair relaxer", 3026: "NEC infant formula",
          3047: "social media", 3081: "Bard PowerPort", 2974: "Paragard", 3094: "GLP-1", 3163: "GLP-1 NAION", 3084: "Uber passenger assault",
@@ -485,7 +487,10 @@ def main():
     by_count = max(dist.items(), key=lambda kv: (len(kv[1]), sum(r["p"] for r in kv[1])))
     def carries(code):
         top2 = sorted(dist[code], key=lambda r: -r["p"])[:2]
-        return join_and(html_esc(docket_prose(r)) for r in top2)
+        def linked(r):
+            name = html_esc(docket_prose(r))
+            return f'<a href="{CASE_PAGES[r["n"]]}">{name}</a>' if r["n"] in CASE_PAGES else name
+        return join_and(linked(r) for r in top2)
     cn = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen"]
     h = put(h, "courthouse-a", f"<p>The Panel&rsquo;s {longdate(report)} report can be read by courthouse. The mass tort dockets, {len(mtl)} of the {mdls} on the report, hold {fmt(sum(r['p'] for r in mtl))} of its {fmt(tot)} pending actions and sit in {len(dist)} districts.</p>")
     four = by_actions[:4]
