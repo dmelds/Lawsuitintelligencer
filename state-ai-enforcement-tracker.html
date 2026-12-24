@@ -246,10 +246,15 @@
        The source table keeps its seven cells. The script under it folds Forum, Counts and
        Remedy into a panel that opens under each row. Without the script the full table shows. */
     .tk-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 0 0 28px; }
-    .tk-stat { background: var(--bg); padding: 18px 12px; text-align: center; }
-    .article-body .tk-stat p { margin: 0; }
-    .article-body .tk-n { font-family: var(--mono); font-weight: 500; font-size: 30px; line-height: 1; }
-    .article-body .tk-stat .tk-k { font-size: 15px; line-height: 1.35; color: var(--ink-soft); margin-top: 8px; }
+    .tk-stat { display: block; background: var(--bg); padding: 18px 12px 14px; text-align: center; text-decoration: none; color: var(--ink); cursor: pointer; }
+    .tk-stat:hover { background: var(--bg-alt); color: var(--ink); }
+    .tk-stat::after { content: "Show"; display: block; margin-top: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+    .tk-stat:hover::after { text-decoration: underline; text-underline-offset: 4px; }
+    .tk-stat[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+    .tk-stat[aria-pressed="true"] .tk-k, .tk-stat[aria-pressed="true"]::after { color: var(--bg); }
+    .tk-stat[aria-pressed="true"]::after { content: "Showing"; }
+    .tk-n { display: block; font-family: var(--mono); font-weight: 500; font-size: 30px; line-height: 1; }
+    .tk-k { display: block; font-size: 15px; line-height: 1.35; color: var(--ink-soft); margin-top: 8px; }
     .article-body .tk-wide > h2 { margin-top: 32px; }
 
     .tk-wide { width: min(920px, calc(100vw - 64px)); position: relative; left: 50%; transform: translateX(-50%); }
@@ -260,7 +265,7 @@
     .tk-chip { font-family: var(--mono); font-size: 13px; line-height: 1.2; min-height: 36px; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 2px; background: var(--bg); color: var(--ink-soft); cursor: pointer; }
     .tk-chip:hover { border-color: var(--ink); color: var(--ink); }
     .tk-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-    .tk-picks { gap: 10px 24px; }
+    .tk-picks { gap: 10px 24px; scroll-margin-top: 16px; }
     .tk-pick { display: flex; align-items: center; gap: 8px; }
     .tk-pick + .tk-pick .tk-set-k { min-width: 0; }
     .tk-select { font-family: var(--mono); font-size: 13px; line-height: 1.2; min-height: 36px; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 2px; background: var(--bg); color: var(--ink); cursor: pointer; }
@@ -448,12 +453,12 @@
           <div class="tk-wide">
             <h2 id="matters" class="li-anchor">The matters</h2>
 
-            <!-- Counts are by hand: keep them level with the table and the line above. -->
-            <div class="tk-stats">
-              <div class="tk-stat"><p class="tk-n">17</p><p class="tk-k">attorney general lawsuits</p></div>
-              <div class="tk-stat"><p class="tk-n">9</p><p class="tk-k">state investigations</p></div>
-              <div class="tk-stat"><p class="tk-n">1</p><p class="tk-k">multistate subpoena</p></div>
-              <div class="tk-stat"><p class="tk-n">1</p><p class="tk-k">licensing board petition</p></div>
+            <!-- The script recounts these from the table. The numbers here show when it does not run. -->
+            <div class="tk-stats" role="group" aria-label="Show one kind of matter">
+              <a class="tk-stat" href="#tk-table" data-ty="suit"><span class="tk-n">17</span> <span class="tk-k">attorney general lawsuits</span></a>
+              <a class="tk-stat" href="#tk-table" data-ty="inv"><span class="tk-n">9</span> <span class="tk-k">state investigations</span></a>
+              <a class="tk-stat" href="#tk-table" data-ty="multi"><span class="tk-n">1</span> <span class="tk-k">multistate subpoena</span></a>
+              <a class="tk-stat" href="#tk-table" data-ty="petition"><span class="tk-n">1</span> <span class="tk-k">licensing board petition</span></a>
             </div>
 
             <div id="tk-controls" class="tk-controls" hidden></div>
@@ -1657,7 +1662,7 @@
     var FIRST = 9, rows = [], showAll = false, pick = { co: '', ty: '', st: '' }, order = 'new';
     var CO = [['openai', 'OpenAI', /openai|altman/i], ['grok', 'Grok/xAI', /grok|\bx\.?ai\b|spacex|space exploration|\bx corp/i],
       ['character', 'Character.AI', /character/i], ['meta', 'Meta', /\bmeta\b/i]];
-    var TY = [['suit', 'Lawsuits', 'Lawsuit'], ['inv', 'Probes and subpoenas', 'Investigation'], ['petition', 'Petition', 'Licensing petition']];
+    var TY = [['suit', 'Lawsuit', 'attorney general lawsuits'], ['inv', 'Investigation', 'state investigations'], ['multi', 'Multistate subpoena', 'multistate subpoena'], ['petition', 'Licensing petition', 'licensing board petition']];
     var MON = 'janfebmaraprmayjunjulaugsepoctnovdec';
     var ORDER = [['new', 'Newest first', 'newest first'], ['old', 'Oldest first', 'oldest first'], ['state', 'State, A to Z', 'A to Z by state, joint matters last']];
     /* First date in the Filed cell as a number. A month with no day sorts at the end of that month. */
@@ -1675,7 +1680,7 @@
         if (c.length !== 7) return;
         var who = c[1].textContent, r = { tr: tr, co: [], open: false, i: i, at: when(c[2].textContent), st: c[0].textContent.trim().split(/,\s*/) };
         CO.forEach(function (k) { if (k[2].test(who)) r.co.push(k[0]); });
-        r.ty = tr.getAttribute('data-type') || (/court|u\.s\. district/i.test(c[3].textContent) ? 'suit' : 'inv');
+        r.ty = tr.getAttribute('data-type') || (/^multistate$/i.test(r.st[0]) ? 'multi' : '') || (/court|u\.s\. district/i.test(c[3].textContent) ? 'suit' : 'inv');
 
         var panel = el('tr', 'tk-panel'), td = el('td'), dl = el('dl');
         panel.id = 'tk-panel-' + (i + 1); td.colSpan = 4;
@@ -1693,7 +1698,7 @@
         btn.appendChild(el('span', '', c[0].textContent.trim()));
         btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', panel.id);
         c[0].textContent = ''; c[0].appendChild(btn);
-        TY.forEach(function (k) { if (k[0] === r.ty) c[6].insertBefore(el('span', 'tk-type', k[2]), c[6].firstChild); });
+        TY.forEach(function (k) { if (k[0] === r.ty) c[6].insertBefore(el('span', 'tk-type', k[1]), c[6].firstChild); });
 
         r.panel = panel; r.btn = btn; tr.classList.add('tk-row');
         tr.addEventListener('click', function (e) {
@@ -1734,7 +1739,22 @@
         });
         box.appendChild(set);
       }
-      chips('Company', 'co', CO); chips('Type', 'ty', TY);
+      chips('Company', 'co', CO);
+      /* The four count tiles are the type filter: one press shows that group and jumps to it, a second
+         press clears it. The number on each tile is counted from the table. */
+      var tiles = [].slice.call(document.querySelectorAll('.tk-stat[data-ty]'));
+      tiles.forEach(function (a) {
+        var ty = a.getAttribute('data-ty');
+        a.querySelector('.tk-n').textContent = rows.filter(function (r) { return r.ty === ty; }).length;
+        a.setAttribute('role', 'button');
+        function press(e) {
+          e.preventDefault();
+          pick.ty = pick.ty === ty ? '' : ty; draw();
+          if (pick.ty) line.scrollIntoView({ block: 'start' });
+        }
+        a.addEventListener('click', press);
+        a.addEventListener('keydown', function (e) { if (e.key === ' ') press(e); });
+      });
       box.appendChild(count); box.hidden = false;
       /* State picker and sort, side by side. The joint suit answers to each of its states. */
       var states = {}, line = el('div', 'tk-set tk-picks');
@@ -1801,8 +1821,9 @@
         });
         var how = ORDER.filter(function (o) { return o[0] === order; })[0][2];
         count.textContent = !hits ? 'No matter fits those filters together. Clear them or change one.'
-          : (seen === rows.length ? 'All ' + seen + ' matters, ' : 'Showing ' + seen + ' of ' + rows.length + ' matters, ') + how + '. Open a row for the forum, counts and remedy.';
+          : (seen === rows.length ? 'All ' + seen + ' matters, ' : 'Showing ' + seen + ' of ' + rows.length + ' matters' + (pick.ty ? ' (' + TY.filter(function (k) { return k[0] === pick.ty; })[0][2] + ')' : '') + ', ') + how + '. Open a row for the forum, counts and remedy.';
         clear.hidden = !filtered;
+        tiles.forEach(function (a) { a.setAttribute('aria-pressed', String(a.getAttribute('data-ty') === pick.ty)); });
         more.hidden = !!whole || rows.length <= FIRST;
         more.textContent = showAll ? (order === 'old' ? 'Show the oldest ' : 'Show the latest ') + FIRST : 'Show all ' + rows.length + ' matters';
       }
