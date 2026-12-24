@@ -260,12 +260,26 @@
     .tk-chip { font-family: var(--mono); font-size: 13px; line-height: 1.2; min-height: 36px; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 2px; background: var(--bg); color: var(--ink-soft); cursor: pointer; }
     .tk-chip:hover { border-color: var(--ink); color: var(--ink); }
     .tk-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .tk-picks { gap: 10px 24px; }
+    .tk-pick { display: flex; align-items: center; gap: 8px; }
+    .tk-pick + .tk-pick .tk-set-k { min-width: 0; }
+    .tk-select { font-family: var(--mono); font-size: 13px; line-height: 1.2; min-height: 36px; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 2px; background: var(--bg); color: var(--ink); cursor: pointer; }
+    .tk-select:hover { border-color: var(--ink); }
+    .tk-clear { color: var(--accent); }
+    .tk-clear[hidden] { display: none; }
+    .tk-sort { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; padding: 0; min-height: 28px; border: 0; background: none; cursor: pointer; }
+    .tk-sort::after { content: "\2195"; margin-left: 6px; color: var(--ink-muted); }
+    .tk-sort:hover { color: var(--accent); }
+    th[aria-sort="descending"] .tk-sort::after { content: "\2193"; color: var(--accent); }
+    th[aria-sort="ascending"] .tk-sort::after { content: "\2191"; color: var(--accent); }
+    .is-compact tr.tk-first td { border-top: 2px solid var(--rule); }
     .article-body .tk-count { font-family: var(--mono); font-size: 13px; line-height: 1.5; color: var(--ink-soft); margin: 0 0 10px; }
 
     table.tracker.is-compact { min-width: 0; table-layout: fixed; }
     .is-compact th:nth-child(1) { width: 24%; }
     .is-compact th:nth-child(2) { width: 30%; }
     .is-compact th:nth-child(3) { width: 18%; }
+    table.tracker.is-compact thead th { vertical-align: middle; }
     table.tracker.is-compact td.state { white-space: normal; }
     table.tracker.is-compact tr[hidden] { display: none; }
     .is-compact tr.tk-row { cursor: pointer; }
@@ -308,6 +322,10 @@
       .tk-wide { width: auto; left: 0; transform: none; }
       .tk-set-k { flex: 0 0 100%; }
       .tk-chip { min-height: 44px; }
+      .tk-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .tk-pick { flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; }
+      .tk-select { width: 100%; min-height: 44px; font-size: 16px; }
+      .tk-clear { grid-column: 1 / -1; }
       .tk-toggle-all { min-height: 44px; }
       .tk-in { padding-left: 0; }
       .tracker-scroll.tk-cards { border: 0; background: none; overflow: visible; margin-top: 0; }
@@ -315,6 +333,8 @@
       .is-compact thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
       .is-compact tr.tk-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; padding: 14px 16px; background: var(--bg-alt); border: 1px solid var(--rule); margin-top: 10px; }
       .is-compact tr.tk-row:hover td { background: none; }
+      .is-compact tr.tk-first td { border: 0; }
+      .is-compact tr.tk-first { border-top: 3px solid var(--accent); }
       .is-compact tr.tk-row td { display: block; padding: 0; border: 0; }
       .is-compact tr.tk-row td:nth-child(1) { grid-column: 1; grid-row: 1; }
       .is-compact tr.tk-row td:nth-child(3) { grid-column: 1 / -1; grid-row: 3; font-family: var(--mono); font-size: 13px; color: var(--ink-soft); }
@@ -422,7 +442,8 @@
 
           <!-- Adding a matter: put a row of seven cells at the TOP of the table, newest first, and end its
                Status cell with a "Full entry" link to the entry's id. The script folds Forum, Counts and
-               Remedy under the row and works out the company and type filters from the text. A long
+               Remedy under the row and works out the company, type and state filters and the sort from the text.
+               The date sort reads the first date in Filed. A joint suit lists its states with commas. A long
                respondent list takes a data-short label for the closed row. -->
           <div class="tk-wide">
             <h2 id="matters" class="li-anchor">The matters</h2>
@@ -611,7 +632,7 @@
                   <td>Department of Justice, Office of the Attorney General</td>
                   <td>None filed. Investigation of cyber incidents involving OpenAI agents, including the July Hugging Face intrusion. No statute named in public reporting</td>
                   <td>Documents and information under an investigative subpoena; its contents are not public</td>
-                  <td>Open. Followed by California's suit of Nov. 16, 2026 (above) <a class="tk-entry" href="#mt-al">Full entry &rarr;</a></td>
+                  <td>Open. Followed by California's suit of Nov. 16, 2026 <a class="tk-entry" href="#mt-al">Full entry &rarr;</a></td>
                 </tr>
                 <tr>
                   <td class="state">Alabama</td>
@@ -629,7 +650,7 @@
                   <td>Office of the Attorney General</td>
                   <td>None filed. Investigation under Montana consumer protection law into the July Hugging Face intrusion</td>
                   <td>All material and data on the breach; cessation of the testing that caused it until human oversight and isolation from outside networks are demonstrated</td>
-                  <td>Open; response was due Sept. 12, 2026. Followed by Montana's suit of Oct. 14, 2026 (above) <a class="tk-entry" href="#mt-al">Full entry &rarr;</a></td>
+                  <td>Open; response was due Sept. 12, 2026. Followed by Montana's suit of Oct. 14, 2026 <a class="tk-entry" href="#mt-al">Full entry &rarr;</a></td>
                 </tr>
                 <tr>
                   <td class="state">Multistate</td>
@@ -1633,10 +1654,17 @@
   (function () {
     'use strict';
     var table = document.getElementById('tk-table');
-    var FIRST = 9, rows = [], showAll = false, pick = { co: '', ty: '' };
+    var FIRST = 9, rows = [], showAll = false, pick = { co: '', ty: '', st: '' }, order = 'new';
     var CO = [['openai', 'OpenAI', /openai|altman/i], ['grok', 'Grok/xAI', /grok|\bx\.?ai\b|spacex|space exploration|\bx corp/i],
       ['character', 'Character.AI', /character/i], ['meta', 'Meta', /\bmeta\b/i]];
     var TY = [['suit', 'Lawsuits', 'Lawsuit'], ['inv', 'Probes and subpoenas', 'Investigation'], ['petition', 'Petition', 'Licensing petition']];
+    var MON = 'janfebmaraprmayjunjulaugsepoctnovdec';
+    var ORDER = [['new', 'Newest first', 'newest first'], ['old', 'Oldest first', 'oldest first'], ['state', 'State, A to Z', 'A to Z by state, joint matters last']];
+    /* First date in the Filed cell as a number. A month with no day sorts at the end of that month. */
+    function when(s) {
+      var m = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(?:(\d{1,2}),\s+)?(\d{4})/i.exec(s);
+      return m ? +m[3] * 10000 + (MON.indexOf(m[1].toLowerCase()) / 3 + 1) * 100 + (m[2] ? +m[2] : 32) : 0;
+    }
     function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
     if (table && table.tBodies.length) (function () {
@@ -1645,7 +1673,7 @@
       [].slice.call(body.rows).forEach(function (tr, i) {
         var c = [].slice.call(tr.cells);
         if (c.length !== 7) return;
-        var who = c[1].textContent, r = { tr: tr, co: [], open: false };
+        var who = c[1].textContent, r = { tr: tr, co: [], open: false, i: i, at: when(c[2].textContent), st: c[0].textContent.trim().split(/,\s*/) };
         CO.forEach(function (k) { if (k[2].test(who)) r.co.push(k[0]); });
         r.ty = tr.getAttribute('data-type') || (/court|u\.s\. district/i.test(c[3].textContent) ? 'suit' : 'inv');
 
@@ -1673,6 +1701,8 @@
           if (!e.target.closest('button') && String(window.getSelection && window.getSelection())) return;
           r.open = !r.open; draw();
         });
+        if (!r.at && rows.length) r.at = rows[rows.length - 1].at;
+        r.last = r.st.length > 1 || r.st[0] === 'Multistate' ? 1 : 0;
         rows.push(r);
       });
       [5, 4, 3].forEach(function (n) { head.removeChild(head.cells[n]); });
@@ -1706,32 +1736,86 @@
       }
       chips('Company', 'co', CO); chips('Type', 'ty', TY);
       box.appendChild(count); box.hidden = false;
+      /* State picker and sort, side by side. The joint suit answers to each of its states. */
+      var states = {}, line = el('div', 'tk-set tk-picks');
+      rows.forEach(function (r) { r.st.forEach(function (s) { states[s] = (states[s] || 0) + 1; }); });
+      function select(id, label, list, fn) {
+        var w = el('label', 'tk-pick'), s = el('select', 'tk-select'); s.id = id;
+        w.appendChild(el('span', 'tk-set-k', label));
+        list.forEach(function (o) { var n = el('option', '', o[1]); n.value = o[0]; s.appendChild(n); });
+        s.addEventListener('change', function () { fn(s.value); draw(); });
+        w.appendChild(s); line.appendChild(w); return s;
+      }
+      var stateNames = Object.keys(states).sort(function (a, b) { return (a === 'Multistate') - (b === 'Multistate') || a.localeCompare(b); });
+      var bySt = select('tk-state', 'State', [['', 'All states']].concat(stateNames.map(function (s) { return [s, s + ' (' + states[s] + ')']; })), function (v) { pick.st = v; });
+      var bySort = select('tk-sort', 'Sort', ORDER, function (v) { order = v; });
+      box.insertBefore(line, count);
+
+      var clear = el('button', 'tk-chip tk-clear', 'Clear filters'); clear.type = 'button';
+      clear.addEventListener('click', function () {
+        pick.co = pick.ty = pick.st = ''; bySt.value = '';
+        [].forEach.call(box.querySelectorAll('[role=group]'), function (g) {
+          [].forEach.call(g.querySelectorAll('button'), function (x, n) { x.setAttribute('aria-pressed', String(!n)); });
+        });
+        draw(); bySt.focus();
+      });
+      line.appendChild(clear);
+
+      /* State and Filed headings sort too. */
+      function heading(n, next) {
+        var th = head.cells[n], b = el('button', 'tk-sort', th.textContent.trim()); b.type = 'button';
+        th.textContent = ''; th.appendChild(b);
+        b.addEventListener('click', function () { order = next(); bySort.value = order; draw(); });
+        return th;
+      }
+      var thState = heading(0, function () { return order === 'state' ? 'new' : 'state'; });
+      var thFiled = heading(2, function () { return order === 'new' ? 'old' : 'new'; });
+      function arrange() {
+        var sorted = rows.slice().sort(function (a, b) {
+          if (order === 'state') return a.last - b.last || a.st[0].localeCompare(b.st[0]) || b.at - a.at || a.i - b.i;
+          return order === 'old' ? a.at - b.at || b.i - a.i : b.at - a.at || a.i - b.i;
+        });
+        if (sorted.some(function (r, n) { return r !== rows[n]; })) {
+          rows = sorted;
+          rows.forEach(function (r) { body.appendChild(r.tr); body.appendChild(r.panel); });
+        }
+        thState.removeAttribute('aria-sort'); thFiled.removeAttribute('aria-sort');
+        if (order === 'state') thState.setAttribute('aria-sort', 'ascending');
+        else thFiled.setAttribute('aria-sort', order === 'new' ? 'descending' : 'ascending');
+      }
+
       more.addEventListener('click', function () { showAll = !showAll; draw(); });
 
       function draw() {
-        var hits = 0, seen = 0, filtered = pick.co || pick.ty;
+        arrange();
+        var hits = 0, seen = 0, prev = '', filtered = pick.co || pick.ty || pick.st, whole = filtered || order === 'state';
         rows.forEach(function (r) {
-          var hit = (!pick.co || r.co.indexOf(pick.co) > -1) && (!pick.ty || r.ty === pick.ty);
+          var hit = (!pick.co || r.co.indexOf(pick.co) > -1) && (!pick.ty || r.ty === pick.ty) && (!pick.st || r.st.indexOf(pick.st) > -1);
           if (hit) hits++;
-          var on = hit && (filtered || showAll || hits <= FIRST);
+          var on = hit && (whole || showAll || hits <= FIRST);
           if (on) seen++;
           r.tr.hidden = !on; r.panel.hidden = !(on && r.open);
+          var key = r.st.join();
+          r.tr.classList.toggle('tk-first', order === 'state' && on && key !== prev); if (on) prev = key;
           r.tr.classList.toggle('tk-open', r.open); r.btn.setAttribute('aria-expanded', String(r.open));
         });
-        count.textContent = (seen === rows.length ? 'All ' + seen + ' matters' : hits ? 'Showing ' + seen + ' of ' + rows.length + ' matters' : 'No matter fits both filters') + (hits ? ', newest first. Open a row for the forum, counts and remedy.' : '. Set one of them back to All.');
-        more.hidden = !!filtered || rows.length <= FIRST;
-        more.textContent = showAll ? 'Show the latest ' + FIRST : 'Show all ' + rows.length + ' matters';
+        var how = ORDER.filter(function (o) { return o[0] === order; })[0][2];
+        count.textContent = !hits ? 'No matter fits those filters together. Clear them or change one.'
+          : (seen === rows.length ? 'All ' + seen + ' matters, ' : 'Showing ' + seen + ' of ' + rows.length + ' matters, ') + how + '. Open a row for the forum, counts and remedy.';
+        clear.hidden = !filtered;
+        more.hidden = !!whole || rows.length <= FIRST;
+        more.textContent = showAll ? (order === 'old' ? 'Show the oldest ' : 'Show the latest ') + FIRST : 'Show all ' + rows.length + ' matters';
       }
       draw();
 
       var kept;
       window.addEventListener('beforeprint', function () {
-        kept = { open: rows.map(function (r) { return r.open; }), all: showAll };
+        kept = { open: rows.filter(function (r) { return r.open; }), all: showAll };
         showAll = true; rows.forEach(function (r) { r.open = true; }); draw();
       });
       window.addEventListener('afterprint', function () {
         if (!kept) return;
-        showAll = kept.all; rows.forEach(function (r, i) { r.open = kept.open[i]; }); kept = null; draw();
+        showAll = kept.all; rows.forEach(function (r) { r.open = kept.open.indexOf(r) > -1; }); kept = null; draw();
       });
     })();
 
