@@ -5,8 +5,24 @@
   <link>https://lawsuitintelligencer.com/</link>
   <description>Reporting and analysis on mass torts and the plaintiff bar.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 22 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 12:00:00 +0000</lastBuildDate>
   <atom:link href="https://lawsuitintelligencer.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>ByHeart's Five-Month Sprint to MDL 3178</title>
+    <link>https://lawsuitintelligencer.com/byheart-mdl-3178</link>
+    <guid isPermaLink="false">https://lawsuitintelligencer.com/byheart-mdl-3178#2026-12-24</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+    <atom:published>2026-07-04T12:00:00Z</atom:published>
+    <description>How the ByHeart infant formula botulism cases reached MDL 3178 in under five months, and what the hybrid injury-and-class structure means for firms.</description>
+  </item>
+  <item>
+    <title>The 2026 Mass Tort Map</title>
+    <link>https://lawsuitintelligencer.com/mass-tort-map</link>
+    <guid isPermaLink="false">https://lawsuitintelligencer.com/mass-tort-map#2026-12-24</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+    <atom:published>2026-05-30T12:00:00Z</atom:published>
+    <description>A data-driven map of the 2026 federal mass tort docket: extreme concentration, the bellwether turn, and the erosion of Section 230 and bankruptcy.</description>
+  </item>
   <item>
     <title>The Duty Comes From What OpenAI Chose to Do</title>
     <link>https://lawsuitintelligencer.com/fsu-chatgpt-case-brooks-leboeuf</link>
@@ -56,28 +72,12 @@
     <description>12 state laws and 3 bills on chatbots, baby food, hair relaxers and pesticides, sorted by who can sue. Updated December 18, 2026.</description>
   </item>
   <item>
-    <title>The 2026 Mass Tort Map</title>
-    <link>https://lawsuitintelligencer.com/mass-tort-map</link>
-    <guid isPermaLink="false">https://lawsuitintelligencer.com/mass-tort-map#2026-12-02</guid>
-    <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
-    <atom:published>2026-05-30T12:00:00Z</atom:published>
-    <description>A data-driven map of the 2026 federal mass tort docket: extreme concentration, the bellwether turn, and the erosion of Section 230 and bankruptcy.</description>
-  </item>
-  <item>
     <title>Contribute</title>
     <link>https://lawsuitintelligencer.com/contribute</link>
     <guid isPermaLink="false">https://lawsuitintelligencer.com/contribute#2026-11-06</guid>
     <pubDate>Fri, 06 Nov 2026 12:00:00 +0000</pubDate>
     <atom:published>2026-05-07T12:00:00Z</atom:published>
     <description>Lawsuit Intelligencer publishes bylined commentary from attorneys, experts, and journalists covering the legal industry. Pitch guidelines inside.</description>
-  </item>
-  <item>
-    <title>ByHeart's Five-Month Sprint to MDL 3178</title>
-    <link>https://lawsuitintelligencer.com/byheart-mdl-3178</link>
-    <guid isPermaLink="false">https://lawsuitintelligencer.com/byheart-mdl-3178#2026-11-04</guid>
-    <pubDate>Wed, 04 Nov 2026 12:00:00 +0000</pubDate>
-    <atom:published>2026-07-04T12:00:00Z</atom:published>
-    <description>How the ByHeart infant formula botulism cases reached MDL 3178 in under five months, and what the hybrid injury-and-class structure means for firms.</description>
   </item>
   <item>
     <title>MDL 3026 Finally Has a Jury in the NEC Docket</title>
