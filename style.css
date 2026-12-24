@@ -3,7 +3,11 @@
    Editorial publication stylesheet
    ========================================================= */
 
+/* This site has one light palette. Safari 27.3's Adaptive Dark Mode repaints light pages dark;
+   "only light" is Apple's opt-out, so readers see the colors below. */
 :root {
+  color-scheme: only light;
+
   /* Warm newsprint palette */
   --bg: #f7f3eb;
   --bg-alt: #efe8d9;
