@@ -10,12 +10,12 @@ On Informer a visible date means currency: "Last updated July 3, 2026" tells a
 reader the page is being maintained, and it is compared against dateModified.
 Intelligencer carries two different visible dates that must not be confused:
 
-    <p class="article-meta">By David Meldofsky &middot; May 30, 2026 &middot; 11 min read</p>
     <p class="article-meta">Updated September 18, 2026, with the JPML's report...</p>
+    <p class="article-meta">By David Meldofsky &middot; May 30, 2026 &middot; 11 min read</p>
 
-The first is a PUBLICATION date. It belongs to datePublished, it is an archive
-fact, and it never moves. The second is a CURRENCY date and belongs to
-dateModified. Checking the byline against dateModified, which is what a naive
+The first is a CURRENCY date and belongs to dateModified. The second is a
+PUBLICATION date. It belongs to datePublished, it is an archive fact, and it
+never moves. Checking the byline against dateModified, which is what a naive
 port would do, flags every correctly-maintained article on the site: a piece
 published in May and updated in September is supposed to show May in the byline.
 
@@ -30,6 +30,9 @@ Rules
 -----
 ERROR  A byline publication date disagrees with JSON-LD datePublished.
 ERROR  An "Updated"/"Last updated" date disagrees with JSON-LD dateModified.
+ERROR  The "Updated" note sits below the byline. Added 12/27/26: Yahoo and Bing
+       were printing the publish date beside articles edited that week (the map
+       showed May 30 after a December 24 edit). The note goes above the byline.
 ERROR  dateModified is earlier than datePublished.
 ERROR  A Month YYYY stamp in the title, og/twitter tags, meta description, h1 or
        a self-dating JSON-LD node is NEWER than dateModified. The page claims a
@@ -173,6 +176,19 @@ def iso_ym(value):
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 
+def note_below_byline(html):
+    """True when an "Updated <date>" note follows a byline that carries a date."""
+    byline = None
+    for i, raw in enumerate(text(b) for b in ARTICLE_META.findall(html)):
+        if MASTHEAD.search(raw) or not full_date(raw):
+            continue
+        if re.match(r"(last\s+)?updated\b", raw, re.I):
+            return byline is not None
+        if byline is None:
+            byline = i
+    return False
+
+
 def visible_dates(html):
     """Classify every visible date on the page.
 
@@ -286,6 +302,12 @@ def scan(path, now_ym=None):
             )
 
     pub_visible, upd_visible, bare = visible_dates(html)
+
+    if note_below_byline(html):
+        errors.append(
+            "the Updated note sits below the byline, so the publish date is the "
+            "first date on the page; move the note above the byline"
+        )
 
     # A byline date is a publication fact. It answers to datePublished and to
     # nothing else, least of all to dateModified.

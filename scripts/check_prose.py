@@ -146,6 +146,9 @@ INLINE_RE = re.compile(r"</?(?:a|em|strong|span|cite|abbr|code|i|b|sup|sub|time)
 ROW_RE = re.compile(
     r'<li(?P<attrs>[^>]*)>\s*<div>\s*<h3><a href="(?P<slug>[^"]+)">(?P<title>.*?)</a></h3>\s*'
     r'<p class="dek">(?P<dek>.*?)</p>\s*<p class="meta">(?P<meta>.*?)</p>', re.S)
+# The byline is the article-meta line that starts with "By". Since 12/27/26 the
+# "Updated <date>" note sits above it, so the first article-meta is not the byline.
+BYLINE_RE = re.compile(r'<p class="article-meta">\s*(By\b.*?)</p>', re.S)
 UPDATED_NOTE_RE = re.compile(r'<p class="article-meta">\s*Updated ([A-Z][a-z]+) (\d{1,2}), (\d{4})')
 ROW_UPDATED_RE = re.compile(r'Updated\s*<time datetime="(\d{4}-\d{2}-\d{2})"')
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
@@ -241,7 +244,7 @@ def article_facts(path, page):
         return None
     h1 = re.search(r"<h1>(.*?)</h1>", page, re.S)
     eyebrow = re.search(r'class="article-eyebrow">(.*?)</p>', page, re.S)
-    meta = re.search(r'class="article-meta">(.*?)</p>', page, re.S)
+    meta = BYLINE_RE.search(page)
     read = re.search(r"(\d+)\s*min read", meta.group(1)) if meta else None
     upd = UPDATED_NOTE_RE.search(page)
     updated = ""
@@ -259,7 +262,7 @@ def article_facts(path, page):
 
 def stated_read_time_warning(page):
     """The byline's 'N min read' against the body word count."""
-    meta = re.search(r'class="article-meta">(.*?)</p>', page, re.S)
+    meta = BYLINE_RE.search(page)
     read = re.search(r"(\d+)\s*min read", meta.group(1)) if meta else None
     if not read:
         return None
@@ -509,7 +512,7 @@ def check_listings(root, articles):
 def readability_line(path, page):
     body = strip(body_region(page))
     words = len(body.split())
-    meta = re.search(r'class="article-meta">(.*?)</p>', page, re.S)
+    meta = BYLINE_RE.search(page)
     read = re.search(r"(\d+)\s*min read", meta.group(1)) if meta else None
     stated = f"{read.group(1)} min" if read else "—"
     grade = fk_grade(body)
