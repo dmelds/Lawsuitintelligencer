@@ -5,9 +5,10 @@ The page carries one data block (<script id="li-data">) that the interactive
 layers read, and a set of marked regions, <!-- roll:NAME --> ... <!-- /roll:NAME -->,
 that restate the report in static HTML: the summary count, the section 1 lead
 sentence, Figs. 1-4, the courthouse paragraphs, the board and trend captions,
-the fastest-growing and newest-MDL tables, the arithmetic paragraph under
-the moves table, the stat tiles, the sources anchor, the masthead issue line, the dates. This script rebuilds the block
-from jpml.mdl_pending and rewrites every marked region from it. Everything
+the fastest-growing, new-cases-and-closings and newest-MDL tables, the
+arithmetic paragraph under the moves table, the stat tiles, the sources anchor,
+the masthead issue line, the dates. This script rebuilds the block from
+jpml.mdl_pending and rewrites every marked region from it. Everything
 outside the markers is the editor's and is never touched, except that one
 Update log entry is inserted at the top of the list.
 
@@ -32,7 +33,7 @@ says it returned. The flag comes off at the next roll.
 
 rows.json is {"<report_date>": {"<mdl>": {"p": pending, "h": total_historical,
 "dist": seat code, "judge": name, "lit": litigation}}} for at least the two
-newest reports. Also refreshes the "Recently updated" list on index.html.
+newest reports, and thirteen for the new-cases-and-closings table. Also refreshes the "Recently updated" list on index.html.
 """
 import argparse, datetime as dt, json, re, sys
 from zoneinfo import ZoneInfo
@@ -43,12 +44,14 @@ FIRST_ISSUE = (2026, 5)
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 NBSP = "&nbsp;"
+FLOW_REPORTS = 12   # reports the new-cases-and-closings table looks back over
+FLOW_MIN = 100      # new cases or closings a docket needs over those reports to be listed
 
 SQL = """
 SELECT CAST(report_date AS STRING) rd, mdl_number n, pending_actions p, total_historical h,
        IFNULL(district,'') dist, IFNULL(judge,'') judge, litigation lit
 FROM `{p}.jpml.mdl_pending`
-WHERE report_date >= DATE_SUB((SELECT MAX(report_date) FROM `{p}.jpml.mdl_pending`), INTERVAL 45 DAY)
+WHERE report_date >= DATE_SUB((SELECT MAX(report_date) FROM `{p}.jpml.mdl_pending`), INTERVAL 400 DAY)
 """
 
 
@@ -435,6 +438,58 @@ def newest_table(d, live, report, old_html, seats):
           </div>''', len(rows)
 
 
+def flow_table(live, rows, report):
+    """New cases and closings over the last twelve reports, for each mass tort docket that
+    took in or closed FLOW_MIN actions. It is the docket focus arithmetic in static HTML, so a
+    reader without JavaScript, a crawler or an AI assistant can read it. New cases sums each
+    report's rise in the MDL's every-action-ever count, and a month the Panel trimmed that
+    count adds zero. Closed sums each report's new cases minus its change in pending, floored
+    at zero. Both rules match nd() and cl() in the page's script. The figures come from the
+    reports themselves, because the block carries history for the charted dockets only.
+    Returns None when fewer than thirteen reports are at hand."""
+    dates = [x for x in sorted(rows) if x <= report][-(FLOW_REPORTS + 1):]
+    if len(dates) < FLOW_REPORTS + 1:
+        return None
+    out, short = [], False
+    for r in live:
+        if not r.get("mt"):
+            continue
+        on = [x for x in dates if r["n"] in rows[x]]
+        seen = [rows[x][r["n"]] for x in on]
+        if len(seen) < 2:
+            continue
+        new = sum(max(0, b["h"] - a["h"]) for a, b in zip(seen, seen[1:]))
+        closed = sum(max(0, max(0, b["h"] - a["h"]) - (b["p"] - a["p"])) for a, b in zip(seen, seen[1:]))
+        if max(new, closed) < FLOW_MIN:
+            continue
+        late = r["n"] not in rows[dates[0]]
+        short = short or late
+        out.append((new, closed, r, on[0] if late else None))
+    if not out:
+        sys.exit("no docket qualifies for the new-cases-and-closings table")
+    out.sort(key=lambda x: (-x[0], -x[1], x[2]["n"]))
+    body = []
+    for new, closed, r, first in out:
+        mark = f" &middot; since {shortdate(first)}" if first else ""
+        body.append(f'                <tr id="flow-{r["n"]}"><td>{html_esc(r["t"])} (MDL{NBSP}{r["n"]}){mark}</td><td>{fmt(new)}</td><td>{fmt(closed)}</td><td>{fmt(r["p"])}</td></tr>')
+    most, left = out[0], max(out, key=lambda x: x[1])
+    cap = lambda t: t[0].upper() + t[1:]
+    note = " A docket created inside that window is counted from its first report, dated beside its name, so the cases it opened with are left out." if short else ""
+    return f'''<p>Between the Panel&rsquo;s {longdate(dates[0])} and {longdate(report)} reports, {html_esc(docket_prose(most[2]))} took in the most new cases, {fmt(most[0])}. {html_esc(cap(docket_prose(left[2])))} closed the most, {fmt(left[1])}. The table lists the {len(out)} mass tort dockets that took in or closed {FLOW_MIN} or more over those twelve reports.{note}</p>
+
+          <div class="li-table-wrap">
+            <table class="li-table">
+              <caption>New cases and closings &middot; {longdate(dates[0])} to {longdate(report)}</caption>
+              <thead>
+                <tr><th scope="col">Docket</th><th scope="col">New cases</th><th scope="col">Closed</th><th scope="col">Pending {shortdate(report)}</th></tr>
+              </thead>
+              <tbody>
+{chr(10).join(body)}
+              </tbody>
+            </table>
+          </div>''', len(out)
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -533,6 +588,12 @@ def main():
     i, j = region(h, "growth-table")
     gt, gains, drops = growth_table(live, report, prev)
     h = put(h, "growth-table", gt)
+    flow = flow_table(live, rows, report)
+    if flow:
+        h = put(h, "flow-table", flow[0])
+    else:
+        print(f"::warning::the new-cases-and-closings table needs {FLOW_REPORTS + 1} reports and was left as it stood")
+    nflow = flow[1] if flow else "no"
     both = [r for r in live if r.get("q") is not None]
     grew = sum(r["p"] - r["q"] for r in both if r["p"] > r["q"])
     shrank = sum(r["q"] - r["p"] for r in both if r["p"] < r["q"])
@@ -611,7 +672,7 @@ def main():
             ih = ih[:card.start(2)] + meta + ih[card.end(2):]
 
     print(f"report {report} (prev {prev}): {fmt(tot)} actions, {mdls} MDLs; {nmega} mega-dockets {ps:.1f}% / {pa:.1f}%; "
-          f"{len(mtl)} mass tort dockets in {len(dist)} districts; {len(gains)} gains + {len(drops)} drops in the table; {nnew} newest rows")
+          f"{len(mtl)} mass tort dockets in {len(dist)} districts; {len(gains)} gains + {len(drops)} drops in the table; {nflow} dockets in the new-cases table; {nnew} newest rows")
     if a.dry_run:
         print("dry run, nothing written")
         return
