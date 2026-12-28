@@ -40,6 +40,7 @@ asbestos lawsuit|Asbestos
 
 [bills]
 # ---- Roundup and pesticide labeling ----
+119-hr11270|Farm, Food, and National Security Act of 2026 (farm bill)||The final text carries no pesticide labeling uniformity rule and no limit on failure-to-warn suits, so Monsanto v. Durnell still governs. Section 10204 moves EPA's registration review deadline from 2026 to 2031.
 119-hr7567|Farm, Food, and National Security Act of 2026 (farm bill)||Before passage, the House voted 280 to 142 to strip the pesticide labeling uniformity sections, 10205 to 10207. Those sections would have set one national labeling rule. The Senate needs 60 votes, so the question is whether that language returns in Senate text or a conference report.
 119-hr9528|People Over Poison Act||Pingree and Massie filed it four days after Monsanto v. Durnell. It would state that FIFRA does not limit state labeling suits, reopening the failure-to-warn claims the Court closed.
 119-hr7601|No Immunity for Glyphosate Act (House)||Massie, Pingree, Boebert, Mace and Khanna. It bars federal funds for carrying out Executive Order 14387 on glyphosate supply, which critics read as a liability shield for Bayer.
@@ -71,6 +72,7 @@ asbestos lawsuit|Asbestos
 119-s907|Ensuring Justice for Camp Lejeune Victims Act (Senate)||Tillis and Blumenthal's version of the same fixes and fee caps.
 
 # ---- College athlete pay ----
+119-s4668|Protect College Sports Act of 2026||It would write the House settlement's pay system into federal law. The NCAA, conferences and schools would gain antitrust protection when they enforce rules on pay, transfers and eligibility.
 119-hr4312|SCORE Act||NCAA and conference antitrust protection on pay, eligibility and transfer rules, a bar on athlete employee status, and the House settlement's revenue sharing written into law. House leaders pulled planned floor votes several times in 2026 for lack of votes. As of November 2026, Cruz and Cantwell were drafting a Senate alternative.
 
 # ---- Deepfakes and digital replicas ----
