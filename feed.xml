@@ -5,8 +5,16 @@
   <link>https://lawsuitintelligencer.com/</link>
   <description>Reporting and analysis on mass torts and the plaintiff bar.</description>
   <language>en-us</language>
-  <lastBuildDate>Sun, 27 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
   <atom:link href="https://lawsuitintelligencer.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Congress Tracker: Mass Tort and AI Liability Bills</title>
+    <link>https://lawsuitintelligencer.com/congress-tracker</link>
+    <guid isPermaLink="false">https://lawsuitintelligencer.com/congress-tracker#2026-12-28</guid>
+    <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+    <atom:published>2026-11-05T12:00:00Z</atom:published>
+    <description>42 federal bills on mass torts, AI liability, litigation funding and qui tam: stage, last move and what each would do. Updated December 28, 2026.</description>
+  </item>
   <item>
     <title>The 2026 Mass Tort Map</title>
     <link>https://lawsuitintelligencer.com/mass-tort-map</link>
@@ -30,14 +38,6 @@
     <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
     <atom:published>2026-12-22T12:00:00Z</atom:published>
     <description>Brooks LeBoeuf, counsel for the Morales family in the FSU shooting case against OpenAI, on the amended complaint, negligent undertaking and chat records.</description>
-  </item>
-  <item>
-    <title>Congress Tracker: Mass Tort and AI Liability Bills</title>
-    <link>https://lawsuitintelligencer.com/congress-tracker</link>
-    <guid isPermaLink="false">https://lawsuitintelligencer.com/congress-tracker#2026-12-21</guid>
-    <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-    <atom:published>2026-11-05T12:00:00Z</atom:published>
-    <description>41 federal bills on mass torts, AI liability, litigation funding and qui tam: stage, last move and what each would do. Updated December 21, 2026.</description>
   </item>
   <item>
     <title>Inside the AI Wrongful Death Docket: Pricing the Inventory</title>
