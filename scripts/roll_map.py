@@ -19,7 +19,9 @@ them; it warns when they describe an older report than the page now carries.
 A new MDL needs a name, a type and a seat before it can be placed. The script
 lists any it cannot place and stops; add the docket to the block by hand (n,
 t, ty, d, j, c, mt) and run again. An MDL that left the report is dropped from
-the block.
+the block. A docket the Panel has created that no report carries yet can wait in
+AHEAD below: the roll places it from there, with its court's seat, on the first
+report that lists it, and stops as before if the report names a different court.
 
 A docket with no count on the prior report is described as created. An older
 docket that was off the prior report and is back on this one is not new: give
@@ -46,6 +48,21 @@ MONTH = ["January", "February", "March", "April", "May", "June", "July", "August
 NBSP = "&nbsp;"
 FLOW_REPORTS = 12   # reports the new-cases-and-closings table looks back over
 FLOW_MIN = 100      # new cases or closings a docket needs over those reports to be listed
+
+# Dockets created since the newest report, placed when a report first carries them (added 12/31/26,
+# from the Panel's December 3, 2026 session). An entry can be deleted once the page holds the docket.
+AHEAD = {
+    3201: {"n": 3201, "t": "Unison home equity contracts", "ty": "MI", "d": "NYE", "j": "Sanket J. Bulsara", "c": "2026-12-11"},
+    3205: {"n": 3205, "t": "Grok sexual images", "ty": "MI", "d": "ARW", "j": "Timothy L. Brooks", "l": "Grok", "c": "2026-12-14", "mt": 1},
+    3206: {"n": 3206, "t": "Target tariff refunds", "ty": "SP", "d": "MN", "j": "Eric C. Tostrud", "c": "2026-12-14"},
+}
+# Seats for courts the map has not drawn before, in the map's own projection.
+AHEAD_SEATS = {"ARW": {"abbr": "W.D. Ark.", "city": "Fayetteville", "x": 531.5, "y": 365.2}}
+# How the board caption names the mass tort dockets the Panel files outside products liability.
+OTHER_HEADINGS = [((3084, 3171, 3166), ("Uber", "Lyft", "Roblox"), "{} assault"),
+                  ((2804,), ("the opiate MDL",), "{}"), ((2996,), ("its McKinsey companion",), "{}"),
+                  ((2323, 2492), ("NFL", "NCAA"), "the {} concussion docket{s}"),
+                  ((3191,), ("firefighter turnout gear",), "{}"), ((3205,), ("the Grok image docket",), "{}")]
 
 SQL = """
 SELECT CAST(report_date AS STRING) rd, mdl_number n, pending_actions p, total_historical h,
@@ -124,6 +141,17 @@ def roll_block(d, rows, report):
     prev = [x for x in dates if x < report][-1]
     cur, old = rows[report], rows[prev]
     blk = {x["n"]: x for x in d["dockets"]}
+    for n in sorted(set(cur) - set(blk)):
+        new = AHEAD.get(n)
+        if not new or new["d"] != cur[n]["dist"]:
+            continue
+        if new["d"] not in d["seats"]:
+            if new["d"] not in AHEAD_SEATS:
+                continue
+            d["seats"][new["d"]] = dict(AHEAD_SEATS[new["d"]])
+        d["dockets"].append(dict(new))
+        blk[n] = d["dockets"][-1]
+        print(f"  placed MDL {n} ({new['t']}): first report")
     missing = sorted(set(cur) - set(blk))
     if missing:
         for n in missing:
@@ -561,6 +589,20 @@ def main():
     h = put(h, "board-th", f'<th scope="col" data-k="q" class="li-num">{shortdate(prev)}</th>\n                      <th scope="col" data-k="p" class="li-num" aria-sort="descending">{shortdate(report)}</th>')
     pl = sum(1 for r in mtl if r["ty"] == "PL")
     h = put(h, "board-cap", f"Pending actions from the JPML reports of {longdate(prev)} and {longdate(report)}. Mass torts here means the {pl} products liability dockets plus {cn[len(mtl)-pl]}")
+    others = [r["n"] for r in mtl if r["ty"] != "PL"]
+    names = []
+    for ns, words, form in OTHER_HEADINGS:
+        here = [w for n, w in zip(ns, words) if n in others]
+        if here:
+            names.append(form.format(join_and(here), s="s" if len(here) > 1 else ""))
+    if "the opiate MDL" in names and "its McKinsey companion" in names:
+        k = names.index("its McKinsey companion")
+        names[k - 1:k + 1] = ["the opiate MDL and its McKinsey companion"]
+    unnamed = [n for n in others if not any(n in ns for ns, _w, _f in OTHER_HEADINGS)]
+    if unnamed:
+        print(f"::warning::the board caption has no name for mass tort MDL(s) {unnamed}; add them to OTHER_HEADINGS")
+        names += [html_esc(r["t"]) for r in mtl if r["n"] in unnamed]
+    h = put(h, "board-others", f"Those {cn[len(others)]} are {', '.join(names[:-1])}, and {names[-1]}.")
     fresh = sorted([r for r in live if r.get("q") is None], key=lambda r: r["n"])
     created = [r for r in fresh if not r.get("back")]
     returned = [r for r in fresh if r.get("back")]
