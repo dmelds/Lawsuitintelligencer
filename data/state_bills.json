@@ -350,6 +350,120 @@
    "topic": "hair relaxer lawsuit",
    "url": "https://openstates.org/ca/bills/20252026/SB236/"
   },
+  "ca|20252026|SB 53": {
+   "id": "ca|20252026|SB 53",
+   "identifier": "SB 53",
+   "introduced": "2025-01-07",
+   "label": "California Transparency in Frontier AI Act",
+   "latest": {
+    "date": "2025-09-29",
+    "text": "Chaptered by Secretary of State. Chapter 138, Statutes of 2025."
+   },
+   "moves": [
+    {
+     "chamber": "California State Legislature",
+     "date": "2025-09-29",
+     "tags": [
+      "executive-signature"
+     ],
+     "text": "Approved by the Governor."
+    },
+    {
+     "chamber": "California State Legislature",
+     "date": "2025-09-29",
+     "tags": [
+      "became-law"
+     ],
+     "text": "Chaptered by Secretary of State. Chapter 138, Statutes of 2025."
+    },
+    {
+     "chamber": "California State Legislature",
+     "date": "2025-09-23",
+     "tags": [
+      "executive-receipt"
+     ],
+     "text": "Enrolled and presented to the Governor at 2 p.m."
+    },
+    {
+     "chamber": "Senate",
+     "date": "2025-09-13",
+     "tags": [],
+     "text": "In Senate. Concurrence in Assembly amendments pending."
+    },
+    {
+     "chamber": "Senate",
+     "date": "2025-09-13",
+     "tags": [
+      "amendment-passage",
+      "committee-passage",
+      "committee-passage-favorable"
+     ],
+     "text": "Assembly amendments concurred in. (Ayes 29. Noes 8. Page 3039.) Ordered to engrossing and enrolling."
+    },
+    {
+     "chamber": "Assembly",
+     "date": "2025-09-12",
+     "tags": [
+      "passage",
+      "reading-1",
+      "reading-3"
+     ],
+     "text": "Read third time. Passed. (Ayes 59. Noes 7. Page 3432.) Ordered to the Senate."
+    },
+    {
+     "chamber": "Assembly",
+     "date": "2025-09-11",
+     "tags": [
+      "committee-passage",
+      "committee-passage-favorable"
+     ],
+     "text": "From committee: Do pass. (Ayes 12. Noes 1.) (September 11)."
+    },
+    {
+     "chamber": "Assembly",
+     "date": "2025-08-29",
+     "tags": [
+      "amendment-passage",
+      "committee-passage",
+      "committee-passage-favorable"
+     ],
+     "text": "From committee: Do pass as amended. (Ayes 11. Noes 1.) (August 29)."
+    },
+    {
+     "chamber": "Assembly",
+     "date": "2025-07-16",
+     "tags": [
+      "amendment-passage",
+      "committee-passage",
+      "committee-passage-favorable",
+      "referral-committee"
+     ],
+     "text": "From committee: Do pass as amended and re-refer to Com. on APPR. (Ayes 9. Noes 0.) (July 16)."
+    },
+    {
+     "chamber": "Assembly",
+     "date": "2025-07-08",
+     "tags": [
+      "amendment-passage",
+      "committee-passage",
+      "reading-1",
+      "reading-2",
+      "referral-committee"
+     ],
+     "text": "From committee with author's amendments. Read second time and amended. Re-referred to Com. on P. & C.P."
+    }
+   ],
+   "pages": [
+    "https://lawsuitintelligencer.com/state-ai-enforcement-tracker"
+   ],
+   "session": "20252026",
+   "stage": "Law",
+   "state": "ca",
+   "state_name": "California",
+   "title": "Artificial intelligence models: large developers.",
+   "topic": "state attorney general lawsuit",
+   "url": "https://openstates.org/ca/bills/20252026/SB53/"
+  },
   "ca|20252026|SB 867": {
    "id": "ca|20252026|SB 867",
    "identifier": "SB 867",
@@ -852,6 +966,60 @@
    "title": "Relates to hair relaxer labeling",
    "topic": "hair relaxer lawsuit",
    "url": "https://openstates.org/ny/bills/2025-2026/A1797/"
+  },
+  "ny|2025-2026|S 8828": {
+   "id": "ny|2025-2026|S 8828",
+   "identifier": "S 8828",
+   "introduced": "2026-01-08",
+   "label": "New York RAISE Act (S 6953-B, as amended by S 8828)",
+   "latest": {
+    "date": "2026-03-27",
+    "text": "SIGNED CHAP.96"
+   },
+   "moves": [
+    {
+     "chamber": "Senate",
+     "date": "2026-03-27",
+     "tags": [
+      "executive-signature"
+     ],
+     "text": "SIGNED CHAP.96"
+    },
+    {
+     "chamber": "Senate",
+     "date": "2026-03-20",
+     "tags": [
+      "executive-receipt"
+     ],
+     "text": "DELIVERED TO GOVERNOR"
+    },
+    {
+     "chamber": "Assembly",
+     "date": "2026-03-11",
+     "tags": [
+      "passage"
+     ],
+     "text": "PASSED ASSEMBLY"
+    },
+    {
+     "chamber": "Senate",
+     "date": "2026-01-28",
+     "tags": [
+      "passage"
+     ],
+     "text": "PASSED SENATE"
+    }
+   ],
+   "pages": [
+    "https://lawsuitintelligencer.com/state-ai-enforcement-tracker"
+   ],
+   "session": "2025-2026",
+   "stage": "Law",
+   "state": "ny",
+   "state_name": "New York",
+   "title": "Relates to transparency and safety requirements for developers of artificial intelligence models",
+   "topic": "state attorney general lawsuit",
+   "url": "https://openstates.org/ny/bills/2025-2026/S8828/"
   },
   "ny|2025-2026|S 9051": {
    "id": "ny|2025-2026|S 9051",
