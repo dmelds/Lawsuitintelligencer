@@ -21,9 +21,11 @@
 # Facts here come from the notes in Hill Wire's states.txt, checked against state
 # records and news reports on 11/9 and 11/10/26. Keep sentences under 30 words.
 # Ohio SB 488 has no line because its text was unread on 11/10/26.
+# NY S 8828 and CA SB 53 were added 1/2/27, checked against the signed texts.
 
 [cases]
 AI chatbot lawsuit|AI chatbot liability
+state attorney general lawsuit|Frontier AI safety
 baby food lawsuit|Baby food heavy metals
 hair relaxer lawsuit|Hair relaxer
 Roundup settlement|Roundup and pesticide labeling
@@ -40,6 +42,8 @@ ca SB 1119|California Adam's Law (SB 1119)|private|2027-01-01|Sets child-safety 
 wa HB 2225|Washington AI companion chatbot law (HB 2225)|private|2027-01-01|Requires disclosure that the chatbot is a machine, safeguards for minors and a self-harm protocol. A violation is an unfair practice under the Consumer Protection Act, which carries a private claim.
 nj A 5607|New Jersey chatbot liability bill (A 5607)|private||Would define a chatbot as a product, make the provider strictly liable for injuries it causes, give injured people a claim and limit use of chat logs. Drawn from the EPIC, CFA and Fairplay model bill.
 ny S 9051|New York AI companion law for minors (S 9051-B)|state|2027-01-01|Bars operators from offering minors an AI companion with any of 12 listed features. The attorney general enforces it at up to $25,000 per violation. The signed text dropped the private right of action in the January draft.
+ny S 8828|New York RAISE Act (S 6953-B, as amended by S 8828)|state|2027-01-01|Gives frontier AI developers 72 hours to report a critical safety incident and makes the largest publish a safety framework. The attorney general can seek up to $1 million for a first violation and $3 million for each later one. The act creates no private right of action.
+ca SB 53|California Transparency in Frontier AI Act (SB 53)|state|2026-01-01|Gives frontier AI developers 15 days to report a critical safety incident and makes the largest publish a safety framework. Only the attorney general can seek the penalty, up to $1 million per violation. A covered employee can sue over whistleblower retaliation.
 ga SB 540|Georgia conversational AI safety law (SB 540)|state|2027-07-01|Requires AI disclosure, a block on sexually explicit exchanges and simulated romance with minors, and a self-harm protocol. Enforcement belongs to the attorney general alone.
 id S 1297|Idaho Conversational AI Safety Act (S 1297)|state|2027-07-01|Requires AI disclosure and protections for minors. Published summaries say the attorney general enforces it and the act creates no private right of action.
 ny A 1797|New York hair relaxer warning label law (A 1797)|state||Requires a warning label on any hair relaxer sold in New York that contains a carcinogen or a reproductive toxicant. The attorney general enforces it. The label duty starts 18 months after the November 21, 2025 signing.
