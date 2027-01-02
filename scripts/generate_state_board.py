@@ -466,7 +466,7 @@ def render_main(rows: list, today: _dt.date, stamp: str) -> str:
          '        <div class="article-body">',
          "          <p>State legislatures moved faster than Congress on chatbots, baby food and hair relaxers in 2025 and 2026. "
          "The statutes they passed split on one question that decides their value to a plaintiff: who holds the claim. "
-         "Washington and California gave it to the injured user. New York and Georgia gave it to the attorney general alone.</p>",
+         "Washington, California and Oregon gave it to the injured chatbot user. New York, Georgia, Hawaii, Iowa and Nebraska gave it to the attorney general alone.</p>",
          "          <p>The split matters in pleading. A statute with a private right of action is a count. A statute the state alone "
          "enforces is a standard of care that a negligence count can borrow, where the forum allows negligence per se. "
          "A shield statute is an affirmative defense waiting in the answer.</p>",

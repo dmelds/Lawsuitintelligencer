@@ -22,6 +22,9 @@
 # records and news reports on 11/9 and 11/10/26. Keep sentences under 30 words.
 # Ohio SB 488 has no line because its text was unread on 11/10/26.
 # NY S 8828 and CA SB 53 were added 1/2/27, checked against the signed texts.
+# 16 more AI laws were added later that day. NH HB 143 sits under state because its text
+# conflicts on who can sue. CT SB 5 sits there because the act says the attorney general
+# alone enforces it, though some summaries report a private claim.
 
 [cases]
 AI chatbot lawsuit|AI chatbot liability
@@ -38,6 +41,10 @@ talc lawsuit|Talc
 asbestos lawsuit|Asbestos
 
 [bills]
+ca SB 243|California companion chatbot law (SB 243)|private|2026-01-01|Requires companion chatbots to disclose that they are artificial and to keep a suicide and self-harm protocol. A person injured by a violation can sue for actual damages or $1,000 per violation, whichever is greater, plus attorney fees.
+or SB 1546|Oregon AI companion law (SB 1546)|private|2027-01-01|Requires AI companions to disclose what they are, refer suicidal users to crisis help and protect minors. A person injured by a violation can sue for actual damages or $1,000 per violation, whichever is greater.
+ut HB 276|Utah Digital Voyeurism Prevention Act (HB 276)|private|2027-01-01|Covers services that generate fake intimate images of real people and platforms that knowingly spread them. The person depicted can sue either one for damages, with punitive damages for willful or reckless conduct.
+ca AB 621|California deepfake pornography law (AB 621)|private|2026-01-01|Extends deepfake pornography liability to anyone who knowingly facilitates it or recklessly aids it. The person depicted can seek up to $50,000 per work, or $250,000 for malice. Public prosecutors can also sue.
 ca SB 1119|California Adam's Law (SB 1119)|private|2027-01-01|Sets child-safety duties for companion chatbot operators, a crisis protocol among them. A child who suffers actual harm from a violation can sue the operator. Most duties start July 1, 2027.
 wa HB 2225|Washington AI companion chatbot law (HB 2225)|private|2027-01-01|Requires disclosure that the chatbot is a machine, safeguards for minors and a self-harm protocol. A violation is an unfair practice under the Consumer Protection Act, which carries a private claim.
 nj A 5607|New Jersey chatbot liability bill (A 5607)|private||Would define a chatbot as a product, make the provider strictly liable for injuries it causes, give injured people a claim and limit use of chat logs. Drawn from the EPIC, CFA and Fairplay model bill.
@@ -45,9 +52,21 @@ ny S 9051|New York AI companion law for minors (S 9051-B)|state|2027-01-01|Bars 
 ny S 8828|New York RAISE Act (S 6953-B, as amended by S 8828)|state|2027-01-01|Gives frontier AI developers 72 hours to report a critical safety incident and makes the largest publish a safety framework. The attorney general can seek up to $1 million for a first violation and $3 million for each later one. The act creates no private right of action.
 ca SB 53|California Transparency in Frontier AI Act (SB 53)|state|2026-01-01|Gives frontier AI developers 15 days to report a critical safety incident and makes the largest publish a safety framework. Only the attorney general can seek the penalty, up to $1 million per violation. A covered employee can sue over whistleblower retaliation.
 ga SB 540|Georgia conversational AI safety law (SB 540)|state|2027-07-01|Requires AI disclosure, a block on sexually explicit exchanges and simulated romance with minors, and a self-harm protocol. Enforcement belongs to the attorney general alone.
+nh HB 143|New Hampshire chatbot and child safety law (HB 143)|state|2026-01-01|Covers chatbots that knowingly push a child toward sexual conduct, drugs, self-harm or violence. The text conflicts. One paragraph makes the operator liable to the child or parent, and another gives the attorney general the sole right of action.
+ct SB 5|Connecticut online safety act (SB 5)|state|2027-01-01|Requires AI companions to disclose what they are, keep a self-harm protocol and protect minors. The act says the attorney general alone enforces those sections. Some published summaries report a private claim for minors.
+co HB 1263|Colorado Chatbot Safety Act (HB 26-1263)|state|2027-01-01|Requires chatbot operators to estimate user age, disclose that the bot is AI and keep self-harm safeguards. A violation is a deceptive trade practice that the attorney general enforces.
+hi SB 3001|Hawaii AI Disclosure and Safety Act (SB 3001)|state|2026-07-14|Requires conversational AI to disclose what it is and to keep safety protocols. A violation is an unfair or deceptive practice. The act bars a private right of action under it or through any other law.
+ia SF 2417|Iowa conversational AI law (SF 2417)|state|2027-07-01|Requires AI disclosure, limits on sexual content for minors and a self-harm protocol. The attorney general can seek $1,000 per violation, up to $500,000 per operator. The act bars a private right of action.
+me LD 1727|Maine chatbot disclosure law (LD 1727)|state||Bars a business from using a chatbot that could pass for a human unless it clearly says otherwise. A violation is a violation of the Maine Unfair Trade Practices Act.
+ne LB 525|Nebraska Conversational AI Safety Act (LB 525)|state|2027-07-01|Requires AI disclosure, protections for minors and crisis referrals. The attorney general can sue for the state or for a person harmed by a violation. The act creates no private right of action.
+ny S 3008|New York AI companion safeguards law (S 3008-C, Part U)|state|2025-11-05|Requires AI companions to respond to suicidal talk with crisis referrals and to remind users that they are not human. The attorney general can seek up to $15,000 a day. The text gives users no claim of their own.
+ny S 9008|New York Safe by Design Act (S 9008-C, Part Y)|state|2027-01-01|Requires covered platforms to turn AI companions off by default for minors, limit contact from unknown adults and default to stronger privacy settings. Published trackers list the attorney general as the enforcer.
+ny S 9408|New York AI chatbot toy ban (S 9408-A)|state|2027-02-22|Bars making, distributing or selling a toy with a built-in AI companion in New York for five years. The attorney general can seek up to $15,000 a day for each violation.
+ut HB 452|Utah mental health chatbot law (HB 452)|state|2025-05-07|Requires mental health chatbots to disclose that they are AI and bars selling health information that identifies a user. The Division of Consumer Protection can fine up to $2,500 per violation. Compliant suppliers get a defense to unlicensed-practice claims.
 id S 1297|Idaho Conversational AI Safety Act (S 1297)|state|2027-07-01|Requires AI disclosure and protections for minors. Published summaries say the attorney general enforces it and the act creates no private right of action.
 ny A 1797|New York hair relaxer warning label law (A 1797)|state||Requires a warning label on any hair relaxer sold in New York that contains a carcinogen or a reproductive toxicant. The attorney general enforces it. The label duty starts 18 months after the November 21, 2025 signing.
 ca SB 236|California C.U.R.L. Act (SB 236)|state||Bars making or selling hair relaxers that contain listed chemicals, formaldehyde among them. The Department of Toxic Substances Control sets test methods, registers makers and enforces the ban.
+wy HB 102|Wyoming AI developer immunity and deepfake law (HB 102)|shield|2026-07-01|Frees an AI developer from damages when another person uses its system intending to commit a crime or cause harm. The immunity ends if the developer built the system mainly for illegal use. The act also creates deepfake and self-harm felonies.
 ga SB 144|Georgia pesticide failure-to-warn shield (SB 144)|shield||Bars failure-to-warn liability in Georgia for a pesticide whose label carries the warnings EPA requires. Georgia followed North Dakota. The AP reported that it does not reach cases already filed.
 ca SB 867|California AI toy moratorium (SB 867)|unread||Bars making or selling a toy with a built-in companion chatbot in California until January 1, 2031.
 ri HB 7350|Rhode Island AI companion models law (HB 7350)|unread|2027-01-01|Requires AI companion tools to disclose what they are and to keep a protocol for users who talk about suicide or harming others. The Senate twin is S 2195.
