@@ -111,7 +111,7 @@ GROUPS = [
     ("private", "An injured person can sue",
      "The statute, or the consumer protection act it plugs into, gives an injured person a claim."),
     ("state", "The state enforces",
-     "The attorney general or an agency enforces these. No private right of action is confirmed in any of them."),
+     "The attorney general or an agency enforces these. None is confirmed to give an injured person a claim."),
     ("shield", "Liability shields",
      "These narrow or bar a claim that plaintiffs plead today."),
     ("unread", "Enforcement not yet read",

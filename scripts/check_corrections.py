@@ -118,6 +118,19 @@ def schema_dates(page):
     return pub, mod
 
 
+def full_body(page):
+    """Everything inside <div class="article-body">, nested divs included."""
+    m = re.search(r'<div class="article-body">', page)
+    if not m:
+        return ""
+    depth = 1
+    for tag in re.finditer(r"<div\b|</div>", page[m.end():]):
+        depth += -1 if tag.group(0) == "</div>" else 1
+        if depth == 0:
+            return page[m.end():m.end() + tag.start()]
+    return page[m.end():]
+
+
 def check(path):
     page = path.read_text(encoding="utf-8")
     errors, warnings = [], []
@@ -133,6 +146,12 @@ def check(path):
     m = re.search(r'<div class="article-body">(.*?)</div>', page, re.S)
     body = m.group(1) if m else (re.search(r"<main[^>]*>(.*?)</main>", page, re.S) or re.search(r"(.*)", page, re.S)).group(1)
     blocks = re.findall(r"<p(?:\s[^>]*)?>.*?</p>", body, re.S)
+
+    # On a page built from nested blocks, like the enforcement tracker, the region above ends
+    # at the first inner </div>. When the header announces a correction and that region has
+    # no note, read the whole body, where the foot note is.
+    if header_says_corrected and not any(re.match(r"Corrections?\b", strip(b)) for b in blocks):
+        blocks = re.findall(r"<p(?:\s[^>]*)?>.*?</p>", full_body(page), re.S) or blocks
 
     # Correction notes: a <p> whose visible text starts with "Correction"
     corrections = []
